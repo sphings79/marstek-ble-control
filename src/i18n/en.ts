@@ -241,6 +241,8 @@ export const en = {
     "ota.reconnectRequired": "Disconnect, then reconnect before another transfer or normal commands.",
     "ota.installing": "The device now installs the firmware by itself. This takes about 1 minute. Afterwards disconnect, reconnect and check the installed firmware version.",
     "ota.unsupportedDevice": "The device model could not be identified. OTA requires a recognised Venus A, D or E 3.0 device.",
+    "ota.keepOpen": "Keep this app in the foreground and do not lock the phone until the transfer is done.",
+    "ota.keepScreenOn": "The browser cannot keep the display awake here. Keep the screen on and this page in the foreground until the transfer is done – raise the screen timeout beforehand.",
     "ota.stop": "Stop transfer",
     "ota.phase.failed": "Failed",
 

@@ -8,6 +8,12 @@ which serves this same interface. The two are released together and share this v
 bridge's releases carry the matching firmware and installer. On the hosted copy an update simply
 arrives on the next page load.
 
+## v1.3.26 — 2026-12-10
+- **The display stays on during a firmware transfer.** A phone that switched its screen off suspended the
+  page and the transfer failed. The app now holds a screen wake lock while it flashes and says to keep it in
+  the foreground. The bridge page is served over plain http, where browsers offer no wake lock: there the
+  card asks you to keep the screen on yourself.
+
 ## v1.3.25 — 2026-11-20
 - **Fix: a battery module below 0 °C showed about 6552 °C.** The module temperature was read as an unsigned
   16-bit value, so a reading such as -0.9 °C (sent as 0xFFF7) came out as 6552.7 °C. It is now read as signed.

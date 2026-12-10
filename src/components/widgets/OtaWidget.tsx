@@ -13,6 +13,7 @@ import { useBLE } from '../../contexts/BLEContext';
 import { useT } from '../../i18n/i18n';
 import { ConnectionState } from '../../lib/BLEConnectionManager';
 import { OtaManager, OtaPhase, analyzeFirmwareForOta, detectModelMismatch, type OtaAnalysis, type OtaProgress } from '../../lib/ota/OtaManager';
+import { holdScreenWakeLock, screenWakeLockSupported } from '../../lib/ota/ScreenWakeLock';
 
 const MAX_LOG_LINES = 300;
 
@@ -91,6 +92,7 @@ export const OtaWidget = () => {
 
         const uploader = new OtaManager(manager);
         otaManagerRef.current = uploader;
+        const releaseWakeLock = holdScreenWakeLock();
 
         try {
             await uploader.run(fileBytes, analysis, appendLog, setProgress);
@@ -101,6 +103,7 @@ export const OtaWidget = () => {
         } catch (err) {
             appendLog(`❌ OTA failed: ${(err as Error).message}`);
         } finally {
+            releaseWakeLock();
             activeRunRef.current = false;
             setRunning(false);
         }
@@ -203,6 +206,11 @@ export const OtaWidget = () => {
                         </Alert>
                     )}
                     {analysis && connectedModel === 'Unknown' && <Alert severity="warning">{t('ota.unsupportedDevice')}</Alert>}
+                    {running && (
+                        <Alert severity="warning">
+                            {t(screenWakeLockSupported() ? 'ota.keepOpen' : 'ota.keepScreenOn')}
+                        </Alert>
+                    )}
                     {running && (
                         <Button color="error" onClick={() => otaManagerRef.current?.cancel()}>
                             {t('ota.stop')}
