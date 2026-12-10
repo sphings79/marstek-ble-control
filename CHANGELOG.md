@@ -8,6 +8,12 @@ which serves this same interface. The two are released together and share this v
 bridge's releases carry the matching firmware and installer. On the hosted copy an update simply
 arrives on the next page load.
 
+## v1.4.0-beta.32 — 2026-12-10
+**Beta.** Merges the stable line up to v1.3.26; the version follows bridge firmware v1.4.0-beta.32.
+- **The display stays on during a firmware transfer** where the browser allows it. On the bridge page (plain
+  http) the card asks you to keep the screen on yourself.
+- **Fix: the copy buttons of the API token card work over plain http.**
+
 ## v1.4.0-beta.30 — 2026-11-20
 **Beta.** Merges the stable line up to v1.3.25 into the beta; the version follows bridge firmware v1.4.0-beta.30.
 - **Fix: a battery module below 0 °C no longer shows about 6552 °C** (the module temperature is read as signed).
@@ -136,6 +142,13 @@ message asking for an update. Not yet tested against real storages in several sl
 - New card *API token* (bridge only): create, replace or switch off the token Home Assistant uses to
   switch peak shaving over REST, with a copy-ready `rest_command` example. The token is shown once.
 - Over Web Bluetooth (hosted app) nothing changes: still one storage.
+
+## v1.3.26 — 2026-12-10
+- **The display stays on during a firmware transfer.** A phone that switched its screen off suspended the
+  page and the transfer failed. The app now holds a screen wake lock while it flashes and says to keep it in
+  the foreground. The bridge page is served over plain http, where browsers offer no wake lock: there the
+  card asks you to keep the screen on yourself.
+
 
 ## v1.3.25 — 2026-11-20
 - **Fix: a battery module below 0 °C showed about 6552 °C.** The module temperature was read as an unsigned

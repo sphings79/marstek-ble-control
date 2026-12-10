@@ -239,6 +239,8 @@ export const de: Record<keyof typeof en, string> = {
     "ota.reconnectRequired": "Verbindung trennen und anschließend erneut verbinden, bevor eine weitere Übertragung oder normale Befehle möglich sind.",
     "ota.installing": "Das Gerät installiert die Firmware jetzt selbst. Das dauert ca. 1 Minute. Danach Verbindung trennen, neu verbinden und die installierte Firmware-Version prüfen.",
     "ota.unsupportedDevice": "Das Gerätemodell konnte nicht erkannt werden. OTA erfordert ein erkanntes Venus A-, D- oder E 3.0-Gerät.",
+    "ota.keepOpen": "Die App im Vordergrund lassen und das Handy nicht sperren, bis die Übertragung fertig ist.",
+    "ota.keepScreenOn": "Der Browser kann das Display hier nicht wach halten. Bildschirm eingeschaltet und die Seite im Vordergrund lassen, bis die Übertragung fertig ist – am besten vorher die Zeit für die Bildschirmabschaltung hochsetzen.",
     "ota.stop": "Übertragung stoppen",
     "ota.phase.failed": "Fehlgeschlagen",
 
