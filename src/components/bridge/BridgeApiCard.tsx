@@ -11,11 +11,35 @@ import { useT } from '../../i18n/i18n';
 
 const TOKEN_PLACEHOLDER = '<token>';
 
+// The bridge is served over plain http, where navigator.clipboard does not exist (secure contexts
+// only). Fall back to a hidden textarea and execCommand, which still works there.
+const copyWithSelection = (text: string) => {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    // Inside the current element's parent, not the body: a dialog's focus trap would otherwise
+    // pull the focus (and with it the selection) back before the copy runs.
+    const host = document.activeElement?.parentElement ?? document.body;
+    host.appendChild(area);
+    area.select();
+    try {
+        document.execCommand('copy');
+    } finally {
+        host.removeChild(area);
+    }
+};
+
 const copy = (text: string) => {
     try {
-        void navigator.clipboard?.writeText(text);
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).catch(() => copyWithSelection(text));
+        } else {
+            copyWithSelection(text);
+        }
     } catch {
-        // Clipboard not available (plain http in some browsers); the text is selectable anyway.
+        // Nothing worked; the text is selectable anyway.
     }
 };
 
