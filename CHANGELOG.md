@@ -8,6 +8,10 @@ which serves this same interface. The two are released together and share this v
 bridge's releases carry the matching firmware and installer. On the hosted copy an update simply
 arrives on the next page load.
 
+## v1.3.27 — 2026-12-13
+- **MPPT firmware no longer shows 0.** Right after a restart the storage reports 0 until the solar charge
+  controller has told it its version. The card now says it is still reading and asks again every 10 seconds.
+
 ## v1.3.26 — 2026-12-10
 - **The display stays on during a firmware transfer.** A phone that switched its screen off suspended the
   page and the transfer failed. The app now holds a screen wake lock while it flashes and says to keep it in

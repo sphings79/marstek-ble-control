@@ -116,6 +116,7 @@ export const en = {
     "deviceInfo.bmsFw": "BMS FW (Battery Management)",
     "deviceInfo.vnsFw": "VNS FW (Microinverter)",
     "deviceInfo.mpptFw": "MPPT FW (Solar Charge Controller)",
+    "deviceInfo.pending": "reading …",
     "deviceInfo.commModule": "Communication Module",
 
     // Work mode widget
