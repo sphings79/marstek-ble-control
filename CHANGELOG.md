@@ -8,6 +8,12 @@ which serves this same interface. The two are released together and share this v
 bridge's releases carry the matching firmware and installer. On the hosted copy an update simply
 arrives on the next page load.
 
+## v1.4.0-beta.34 — 2026-12-13
+**Beta.** The firmware is unchanged apart from the version; the web interface changes.
+- **Storage firmware update over the bridge: longer pause during activation.** The two activation commands
+  could arrive 25 ms apart over WiFi and the storage did not answer ("ACK timeout for command 0x0"). The app
+  now waits 600 ms between them. Not yet confirmed on hardware.
+
 ## v1.4.0-beta.33 — 2026-12-13
 **Beta.** Merges the stable line up to v1.3.27; the firmware is unchanged apart from the version.
 - **MPPT firmware no longer shows 0** right after a restart; the card says it is still reading and asks again.

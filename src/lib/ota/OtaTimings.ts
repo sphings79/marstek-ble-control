@@ -12,6 +12,8 @@ import { TransportKind } from '../transport/Transport';
  */
 export interface OtaTimings {
     activateAckMs: number;
+    /** Pause between the two activation writes (0x54, then 0x10). */
+    activateGapMs: number;
     discoverAckMs: number;
     discoverAttempts: number;
     discoverRetryGapMs: number;
@@ -23,6 +25,7 @@ export interface OtaTimings {
 
 const DIRECT: OtaTimings = {
     activateAckMs: 3_000,
+    activateGapMs: 100,
     discoverAckMs: 2_000,
     discoverAttempts: 3,
     discoverRetryGapMs: 1_000,
@@ -34,6 +37,9 @@ const DIRECT: OtaTimings = {
 
 const BRIDGE: OtaTimings = {
     activateAckMs: 8_000,
+    // WiFi can bunch the two writes up: a 100 ms pause reached the storage as 25 ms and the
+    // activation was never answered.
+    activateGapMs: 600,
     discoverAckMs: 6_000,
     discoverAttempts: 4,
     discoverRetryGapMs: 1_000,

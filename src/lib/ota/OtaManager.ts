@@ -162,7 +162,7 @@ export class OtaManager {
         this.log(onLog, 'Activating upgrade mode...');
         this.checkCancelled();
         await this.writeOnly(buildOtaFrame(0x54, new Uint8Array([0x10])), this.timings.activateAckMs);
-        await this.pause(100);
+        await this.pause(this.timings.activateGapMs);
         await this.exchange(buildTransitionHmFrame(0x10, [0xaa]), 0x00, this.timings.activateAckMs, payload => {
             if (payload.length !== 2 || payload[0] !== 1 || payload[1] !== 0xaa) {
                 throw new Error('Upgrade activation rejected or malformed');
