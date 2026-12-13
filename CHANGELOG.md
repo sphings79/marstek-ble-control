@@ -8,6 +8,15 @@ which serves this same interface. The two are released together and share this v
 bridge's releases carry the matching firmware and installer. On the hosted copy an update simply
 arrives on the next page load.
 
+## v1.4.0 — 2026-12-13
+The 1.4.0 beta becomes stable; the version follows bridge release v1.4.0.
+- **Up to three storages over one bridge**, with a "Device 1/2/3" bar and a connection of its own each.
+  Switching is locked while a firmware update runs.
+- **Connection settings** in bridge mode: hold time and "keep connected" per device.
+- **API token card** for the bridge's REST interface (Home Assistant).
+- **Update card** with a version list and a beta switch.
+- **Storage firmware update over the bridge works again:** 600 ms between the two activation commands.
+
 ## v1.4.0-beta.34 — 2026-12-13
 **Beta.** The firmware is unchanged apart from the version; the web interface changes.
 - **Storage firmware update over the bridge: longer pause during activation.** The two activation commands
