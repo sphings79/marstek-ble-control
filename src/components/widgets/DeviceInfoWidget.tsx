@@ -79,6 +79,15 @@ export const DeviceInfoWidget = ({ showMppt = true, showVns = true, showBms = tr
         return () => { cancelled = true; clearTimeout(timer); };
     }, [isConnected, data, refresh]);
 
+    // Right after a restart the device reports MPPT version 0 until the controller has told it its
+    // own. Device info is otherwise read once, so keep asking until the real version arrives.
+    const mpptPending = showMppt && data?.data.get('mppt_v') === '0';
+    useEffect(() => {
+        if (!isConnected || !mpptPending) return;
+        const timer = setInterval(() => void sendPacket(COMMAND_ID.DEVICE_INFO).catch(() => {}), 10_000);
+        return () => clearInterval(timer);
+    }, [isConnected, mpptPending, sendPacket]);
+
     useEffect(() => {
         if (data || !isConnected) stopRefreshing();
     }, [data, isConnected, stopRefreshing]);
@@ -204,7 +213,7 @@ export const DeviceInfoWidget = ({ showMppt = true, showVns = true, showBms = tr
                                             <InfoRow label={t('deviceInfo.vnsFw')} value={versionLabel(data.data.get('inv_ver'), t('ota.archive.beta'))} icon={<PowerIcon fontSize="small"/>} />
                                         )}
                                         {showMppt && (
-                                            <InfoRow label={t('deviceInfo.mpptFw')} value={versionLabel(data.data.get('mppt_v'), t('ota.archive.beta'))} icon={<PowerIcon fontSize="small"/>} />
+                                            <InfoRow label={t('deviceInfo.mpptFw')} value={mpptPending ? t('deviceInfo.pending') : versionLabel(data.data.get('mppt_v'), t('ota.archive.beta'))} icon={<PowerIcon fontSize="small"/>} />
                                         )}
                                         <InfoRow label={t('deviceInfo.commModule')} value={data.data.get('fc_ver')} icon={<MemoryIcon fontSize="small"/>} />
                                     </Grid>

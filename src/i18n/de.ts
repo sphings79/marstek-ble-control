@@ -114,6 +114,7 @@ export const de: Record<keyof typeof en, string> = {
     "deviceInfo.bmsFw": "BMS-FW (Batteriemanagement)",
     "deviceInfo.vnsFw": "VNS-FW (Mikrowechsel­richter)",
     "deviceInfo.mpptFw": "MPPT-FW (Solar-Laderegler)",
+    "deviceInfo.pending": "wird gelesen …",
     "deviceInfo.commModule": "Kommunikations­modul",
 
     // Work mode widget
