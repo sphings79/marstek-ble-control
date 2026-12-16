@@ -31,6 +31,7 @@ export interface StateAttributes {
     BackupPower: boolean;
     ChargePowerLimit: number;
     DischargePowerLimit: number;
+    PowerClass: number; // Active device power class code, see DEVICE_POWER_CLASS_BY_CODE
     CTType: number; // As per CT_TYPE
     Phase: number; // As per PHASE
     CTMode: number; // As per CT_MODE
@@ -120,6 +121,7 @@ export class StatePayload extends VenusPayload {
 
             ChargePowerLimit: view.getUint16(72, true),
             DischargePowerLimit: view.getUint16(74, true),
+            PowerClass: bytes[71],
             CTType: bytes[76],
             Phase: bytes[77],
             CTMode: bytes[78],

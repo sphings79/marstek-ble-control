@@ -14,7 +14,7 @@ import { COMMAND_ID } from "../../lib/VenusConst.ts";
 import { useT, type StringKey } from '../../i18n/i18n';
 import { DischargePowerLimitControlPayload } from '../../lib/payloads/DischargePowerLimitControlPayload';
 import { ChargePowerLimitControlPayload } from '../../lib/payloads/ChargePowerLimitControlPayload';
-import { DevicePowerClassControlPayload, DEVICE_POWER_CLASS_OPTIONS } from '../../lib/payloads/DevicePowerClassControlPayload';
+import { DevicePowerClassControlPayload, DEVICE_POWER_CLASS_BY_CODE, DEVICE_POWER_CLASS_OPTIONS } from '../../lib/payloads/DevicePowerClassControlPayload';
 
 interface PowerLimitControlProps {
     title: string;
@@ -116,24 +116,38 @@ interface DevicePowerClassControlProps {
     isConnected: boolean;
     options: number[];
     noteKey: StringKey;
+    // Active class as reported by the device.
+    deviceValue?: number;
     onSendCommand: (value: number) => Promise<void>;
 }
 
-// The device power class (BLE cmd 0x15) is not reported back in the STATE response, so this
-// control keeps a local selection instead of syncing a server value.
-const DevicePowerClassControl = ({ isConnected, options, noteKey, onSendCommand }: DevicePowerClassControlProps) => {
+// Shows the class the device reports; a click is shown ahead of it until the device had time to
+// confirm it.
+const DevicePowerClassControl = ({ isConnected, options, noteKey, deviceValue, onSendCommand }: DevicePowerClassControlProps) => {
     const t = useT();
     const [selected, setSelected] = useState<number | null>(null);
     const [isPending, setIsPending] = useState(false);
+    const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    useEffect(() => {
+        return () => {
+            if (timeoutRef.current) clearTimeout(timeoutRef.current);
+        };
+    }, []);
+
+    const active = selected ?? deviceValue ?? null;
 
     const handleChange = async (_: React.MouseEvent<HTMLElement>, newVal: number | null) => {
         if (newVal === null || !isConnected || isPending) return;
         setSelected(newVal);
         setIsPending(true);
+        if (timeoutRef.current) clearTimeout(timeoutRef.current);
+        timeoutRef.current = setTimeout(() => setSelected(null), 7500);
         try {
             await onSendCommand(newVal);
         } catch (err) {
             console.error('Failed to set device power class', err);
+            setSelected(null);
         } finally {
             setIsPending(false);
         }
@@ -147,13 +161,20 @@ const DevicePowerClassControl = ({ isConnected, options, noteKey, onSendCommand 
             </Box>
 
             <ToggleButtonGroup
-                value={selected}
+                value={active}
                 exclusive
                 onChange={handleChange}
                 disabled={!isConnected || isPending}
                 fullWidth
                 color="primary"
-                sx={{ mb: 1 }}
+                sx={{
+                    mb: 1,
+                    // Solid fill so the active class is visible at a glance, also while disabled.
+                    '& .MuiToggleButton-root.Mui-selected, & .MuiToggleButton-root.Mui-selected:hover, & .MuiToggleButton-root.Mui-selected.Mui-disabled': {
+                        bgcolor: 'primary.main',
+                        color: 'primary.contrastText',
+                    },
+                }}
             >
                 {options.map(opt => (
                     <ToggleButton key={opt} value={opt} sx={{ py: 1.5, fontWeight: 'bold' }}>
@@ -202,6 +223,8 @@ export const PowerLimitsWidget = ({
 
     const serverDischarge = stateData?.attributes.DischargePowerLimit;
     const serverCharge = stateData?.attributes.ChargePowerLimit;
+    const powerClassCode = stateData?.attributes.PowerClass;
+    const serverPowerClass = powerClassCode === undefined ? undefined : DEVICE_POWER_CLASS_BY_CODE[powerClassCode];
 
     const setDischargeLimit = async (value: number) => {
         const payload = new DischargePowerLimitControlPayload(value);
@@ -267,6 +290,7 @@ export const PowerLimitsWidget = ({
                             isConnected={isConnected}
                             options={powerClassOptions}
                             noteKey={deviceClassNoteKey}
+                            deviceValue={serverPowerClass}
                             onSendCommand={setDevicePowerClass}
                         />
 

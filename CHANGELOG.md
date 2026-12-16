@@ -8,6 +8,11 @@ which serves this same interface. The two are released together and share this v
 bridge's releases carry the matching firmware and installer. On the hosted copy an update simply
 arrives on the next page load.
 
+## v1.4.1 — 2026-12-16
+- **The active device power class is shown at a glance.** Its button is filled, and the class is now read
+  from the storage itself on every model, so it is still there after a reload or a reconnect. Read out of
+  the Control firmware; not yet confirmed on every model's hardware.
+
 ## v1.4.0 — 2026-12-13
 The 1.4.0 beta becomes stable; the version follows bridge release v1.4.0.
 - **Up to three storages over one bridge**, with a "Device 1/2/3" bar and a connection of its own each.

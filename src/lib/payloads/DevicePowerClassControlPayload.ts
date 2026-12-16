@@ -12,6 +12,20 @@ import { VenusPayload } from "./VenusPayload";
  */
 export const DEVICE_POWER_CLASS_OPTIONS = [800, 2200, 2500] as const;
 
+/**
+ * Class codes reported in STATE byte[71], read out of the Control firmware of every model. A code
+ * means the same wattage wherever a model uses it. Code 2 is a locked class on Venus E v1/v2 and
+ * older Venus D firmware, neither of which offers 600 W, so it highlights nothing there.
+ */
+export const DEVICE_POWER_CLASS_BY_CODE: Readonly<Record<number, number>> = {
+    0: 2500,
+    1: 800,
+    2: 600,
+    3: 2200,
+    4: 1200,
+    5: 1500,
+};
+
 export class DevicePowerClassControlPayload extends VenusPayload {
     public powerClass: number;
 
